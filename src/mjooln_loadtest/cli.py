@@ -126,6 +126,19 @@ def cmd_grow(a: argparse.Namespace) -> None:
     print(f"Wrote {path}")
 
 
+def cmd_adapt(a: argparse.Namespace) -> None:
+    from .adapt import run
+
+    variants = a.variants.split(",") if a.variants else None
+    rows = run(a.run, a.files, a.seed, a.ways, a.probes, variants)
+    print(table(rows))
+    meta = {**machine(), "run": a.run, "files": a.files, "ways": a.ways, "probes": a.probes, "seed": a.seed,
+            "times": "60% over 5 years, 20% on 10 busy days, 20% in one busy hour of those days",
+            "note": "prototype layout in this repo, not mjooln; same code for fixed and adaptive"}
+    path = write_results(a.run, "adapt", f"Adaptive depth: {a.run}", [("Layouts", rows)], meta)
+    print(f"Wrote {path}")
+
+
 def cmd_clean(a: argparse.Namespace) -> None:
     from .generate import clean
 
@@ -177,6 +190,15 @@ def main(argv: list[str] | None = None) -> None:
     gr.add_argument("--probes", type=int, default=500, help="lookups per checkpoint (default %(default)s)")
     gr.add_argument("--seed", type=int, default=1)
     gr.set_defaults(func=cmd_grow)
+
+    ad = sub.add_parser("adapt", help="compare fixed and adaptive time depth (prototype layout)")
+    ad.add_argument("run", type=run_name)
+    ad.add_argument("--files", type=int, default=200000)
+    ad.add_argument("--ways", type=int, default=3)
+    ad.add_argument("--probes", type=int, default=2000)
+    ad.add_argument("--variants", default="", help="comma-separated subset (default all)")
+    ad.add_argument("--seed", type=int, default=1)
+    ad.set_defaults(func=cmd_adapt)
 
     c = sub.add_parser("clean", help="remove a run's data and registry entries")
     c.add_argument("run", type=run_name)
