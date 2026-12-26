@@ -1,0 +1,5 @@
+store,files,folders,file_folders,files_per_folder_p50,files_per_folder_p99,files_per_folder_max,folders_ge_1k,folders_ge_10k,max_entries,apparent_mb,disk_mb
+day,1051,2539,883,1,5,16,0,0,29,3.7,6.5
+hour,1046,3796,975,1,2,5,0,0,24,3.7,6.5
+month,1072,1371,622,1,9,21,0,0,25,4.0,7.0
+year,1059,423,198,2,59,61,0,0,61,5.0,7.9

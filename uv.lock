@@ -1,0 +1,23 @@
+version = 1
+revision = 5
+requires-python = ">=3.15"
+
+[[package]]
+name = "mjooln"
+version = "0.21.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4b/bb/394c7883b88b3d35f91264ea8c385bbef2e2cd6a154a4e2f71a39d0d3405/mjooln-0.21.1.tar.gz", hash = "sha256:10d4f48e9231c4d9cc7070c8e1afb4a1463136a01db3779e609d3f8c4f45b959", size = 61399, upload-time = "2026-12-26T12:49:23.926Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a7/eb/720dfc6540e6a1958b00d4f843f145fc2b07c44ec6c6997378b4e567a2c2/mjooln-0.21.1-py3-none-any.whl", hash = "sha256:9619c7a2497bbc0b576006fdc68a253c63b1b0233784d5f9df57d9dd34587793", size = 73481, upload-time = "2026-12-26T12:49:22.811Z" },
+]
+
+[[package]]
+name = "mjooln-loadtest"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "mjooln" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "mjooln", specifier = "==0.21.1" }]
