@@ -18,3 +18,16 @@ never into the repo. mjooln's registry is pointed at
 touched. Small summaries are written to `results/<run>/`.
 
 Same parameters and seed give the same data.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `loadtest generate <run> --files N` | fill one store per depth with random files |
+| `loadtest info <run>` | folders and files per depth, entries per folder, disk use |
+| `loadtest measure <run>` | exists/get/remove/add on a sample, iteration and memory, registry |
+| `loadtest grow <run>` | fill one folder to 100k files, measuring as it grows |
+| `loadtest adapt <run>` | fixed vs adaptive time depth (prototype layout, not mjooln) |
+| `loadtest list` / `loadtest clean <run>` | list runs / remove a run's data and registry entries |
+
+Findings: [`results/REPORT.md`](results/REPORT.md).
