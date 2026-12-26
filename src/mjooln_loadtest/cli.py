@@ -96,6 +96,36 @@ def cmd_info(a: argparse.Namespace) -> None:
     print(f"Wrote {path}")
 
 
+def cmd_measure(a: argparse.Namespace) -> None:
+    from .measure import measure
+
+    t0 = datetime.now()
+    r = measure(a.run, a.sample, a.seed)
+    sections = [("Operations", r["ops"]), ("Iteration", r["iteration"]), ("Registry", r["registry"])]
+    for h, rows in sections:
+        print(f"\n{h}\n{table(rows)}")
+    meta = {**machine(), "run": a.run, "sample": a.sample, "seed": a.seed,
+            "elapsed_s": round((datetime.now() - t0).total_seconds(), 1), "cache": "warm"}
+    g = env.run_dir(a.run) / "generate.json"
+    if g.exists():
+        gen = json.loads(g.read_text())
+        meta.update(atoms=gen["atoms"], files=gen["files"], extra_stores=len(gen["extra_stores"]))
+    path = write_results(a.run, "measure", f"Measure: {a.run}", sections, meta)
+    print(f"Wrote {path}")
+
+
+def cmd_grow(a: argparse.Namespace) -> None:
+    from .measure import folder_growth
+
+    cps = [int(c) for c in a.checkpoints.split(",")]
+    rows = folder_growth(a.run, a.max, cps, a.probes, a.seed)
+    print(table(rows))
+    meta = {**machine(), "run": a.run, "max": a.max, "probes": a.probes, "seed": a.seed,
+            "layout": "one year-depth store, one way with two strands: all files in one leaf folder"}
+    path = write_results(a.run, "grow", f"One folder growing: {a.run}", [("Growth", rows)], meta)
+    print(f"Wrote {path}")
+
+
 def cmd_clean(a: argparse.Namespace) -> None:
     from .generate import clean
 
@@ -133,6 +163,20 @@ def main(argv: list[str] | None = None) -> None:
     i = sub.add_parser("info", help="folder layout stats of a run's stores")
     i.add_argument("run", type=run_name)
     i.set_defaults(func=cmd_info)
+
+    m = sub.add_parser("measure", help="time exists/get/remove/add, iteration and registry on a run")
+    m.add_argument("run", type=run_name)
+    m.add_argument("--sample", type=int, default=1000, help="atoms per store (default %(default)s)")
+    m.add_argument("--seed", type=int, default=1)
+    m.set_defaults(func=cmd_measure)
+
+    gr = sub.add_parser("grow", help="fill one folder and measure as it grows")
+    gr.add_argument("run", type=run_name)
+    gr.add_argument("--max", type=int, default=50000, help="files in the folder at the end (default %(default)s)")
+    gr.add_argument("--checkpoints", default="100,1000,2000,5000,10000,20000,50000,100000")
+    gr.add_argument("--probes", type=int, default=500, help="lookups per checkpoint (default %(default)s)")
+    gr.add_argument("--seed", type=int, default=1)
+    gr.set_defaults(func=cmd_grow)
 
     c = sub.add_parser("clean", help="remove a run's data and registry entries")
     c.add_argument("run", type=run_name)

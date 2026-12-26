@@ -1,0 +1,5 @@
+store,atoms,iter_s,first_atom_ms,atoms_per_s,rss_before_mb,rss_peak_mb
+day,1000,0.059,0.2,16915,40.7,40.7
+hour,1000,0.082,0.2,12228,41.6,41.6
+month,1000,0.04,0.6,24814,40.8,40.8
+year,1000,0.022,0.5,46439,41.5,41.6
